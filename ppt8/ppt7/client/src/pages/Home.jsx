@@ -486,6 +486,16 @@ const Home = () => {
       </header>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Welcome Message */}
+        <div className="mb-8 p-6 rounded-xl bg-gradient-to-r from-amber-500/10 to-orange-500/10 border" style={{ borderColor: '#F0A500' }}>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: '#F0A500' }}>
+            Welcome back{user?.name ? `, ${user.name.split(' ')[0]}` : ''}! 👋
+          </h2>
+          <p className="text-gray-600 dark:text-gray-400">
+            Ready to create something amazing? Choose a template or start from scratch.
+          </p>
+        </div>
+
         {/* Featured Templates */}
         <div className="mb-12">
           <h2 className="text-3xl font-bold mb-8" style={{ color: '#F0A500' }}>Create a new presentation</h2>

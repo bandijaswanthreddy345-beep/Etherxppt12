@@ -45,15 +45,41 @@ const Sidebar = () => {
         <div className="flex items-center justify-between mb-4">
           {/* Themed header title uses nav-title for consistent styling */}
           <h3 className="text-lg font-semibold nav-title">Slides</h3>
-          <button
-            onClick={() => addSlide()}
-            className="btn-primary w-8 h-7 flex items-center justify-center"
-            title="Add New Slide"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-            </svg>
-          </button>
+          <div className="relative group">
+            <button
+              onClick={() => addSlide()}
+              className="flex items-center justify-end pr-3"
+              style={{
+                width: '96px',
+                height: '16px',
+                backgroundColor: '#B8860B',
+                borderRadius: '9999px',
+              }}
+            >
+              <svg 
+                className="w-3 h-3" 
+                fill="none" 
+                stroke="#333333" 
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                style={{ marginLeft: '8px' }}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </button>
+            {/* Tooltip */}
+            <div 
+              className="absolute left-1/2 transform -translate-x-1/2 mt-1 px-2 py-1 text-xs text-white rounded"
+              style={{
+                backgroundColor: '#333333',
+                fontFamily: 'sans-serif',
+                whiteSpace: 'nowrap',
+                top: '100%',
+              }}
+            >
+              Add New Slide
+            </div>
+          </div>
         </div>
         
         {/* Slide Counter */}

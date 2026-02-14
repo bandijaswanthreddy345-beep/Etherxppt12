@@ -103,9 +103,9 @@ const Signup = () => {
 
   if (showOTP) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="max-w-md w-full">
-          <div className="panel p-8">
+    <div className="min-h-screen flex items-center justify-center px-4" style={{ paddingRight: '17.4rem' }}>
+      <div className="max-w-md w-full">
+        <div className="panel p-8">
             <div className="text-center mb-8">
               <div className="flex items-center justify-center space-x-2 mb-4">
                 <img src="/src/assets/icons/DOCS-LOGO-final-transparent.png" alt="Logo" className="w-10 h-10" />
@@ -174,9 +174,9 @@ const Signup = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="max-w-md w-full">
-        <div className="panel p-8">
+    <div className="min-h-screen flex items-center justify-center px-4" style={{ paddingRight: '17.4rem' }}>
+        <div className="max-w-md w-full">
+          <div className="panel p-8">
           <div className="text-center mb-8">
             <div className="flex items-center justify-center space-x-2 mb-4">
               <img src="/src/assets/icons/DOCS-LOGO-final-transparent.png" alt="Logo" className="w-10 h-10" />
