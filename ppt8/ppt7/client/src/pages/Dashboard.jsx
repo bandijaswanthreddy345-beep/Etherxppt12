@@ -494,7 +494,7 @@ const Dashboard = () => {
         {/* Ribbon Tabs */}
         <div className="flex items-center px-4 py-1 bg-gray-100 dark:bg-gray-800">
           <div className="flex space-x-6">
-            {['File', 'Home', 'Insert', 'Design', 'Transitions', 'Animations', 'Slide Show', 'Review', 'View'].map(tab => (
+            {['Home', 'File', 'Insert', 'Design', 'Transitions', 'Animations', 'Slide Show', 'Review', 'View'].map(tab => (
               <button 
                 key={tab}
                 onClick={() => {
@@ -506,8 +506,8 @@ const Dashboard = () => {
                 }}
                 className={`px-3 py-1 text-sm font-medium ${
                   activeRibbonTab === tab 
-                    ? 'bg-white dark:bg-gray-700 border-b-2 border-blue-500' 
-                    : 'hover:bg-gray-200 dark:hover:bg-gray-700'
+                    ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white border-b-2 border-yellow-500' 
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
                 }`}
               >
                 {tab}

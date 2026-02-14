@@ -47,7 +47,7 @@ const Sidebar = () => {
           <h3 className="text-lg font-semibold nav-title">Slides</h3>
           <button
             onClick={() => addSlide()}
-            className="btn-primary"
+            className="btn-primary w-8 h-7 flex items-center justify-center"
             title="Add New Slide"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -121,7 +121,7 @@ const Sidebar = () => {
 
                 return (
                   <div
-                    className="aspect-video rounded p-2 text-xs overflow-y-auto"
+                    className={`aspect-video rounded-lg p-3 text-sm overflow-y-auto ${slide.patternClass || ''}`}
                     style={{
                       backgroundColor: previewBg,
                       border: `1px solid ${borderColor}`
@@ -130,7 +130,7 @@ const Sidebar = () => {
                     {/* Title Preview */}
                     {slide.title && (
                       <div
-                        className="font-semibold mb-1 text-[10px]"
+                        className="font-semibold mb-1 text-xs"
                         style={{ color: titleColor }}
                         dangerouslySetInnerHTML={{ __html: slide.title.replace(/<[^>]*>/g, '') }}
                       />
@@ -139,7 +139,7 @@ const Sidebar = () => {
                     {/* Content Preview */}
                     {slide.content && (
                       <div
-                        className="text-[9px] leading-tight"
+                        className="text-xs leading-tight"
                         style={{ color: contentColor }}
                         dangerouslySetInnerHTML={{ __html: slide.content.replace(/<[^>]*>/g, '') }}
                       />

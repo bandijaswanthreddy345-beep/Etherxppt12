@@ -121,7 +121,7 @@ const Signup = () => {
               </div>
             )}
 
-            <form onSubmit={handleVerifyOTP} className="space-y-6">
+            <form onSubmit={handleVerifyOTP} className="w-full space-y-6">
               <div>
                 <label htmlFor="otp" className="sr-only">OTP</label>
                 <input
@@ -132,7 +132,7 @@ const Signup = () => {
                     const value = e.target.value.replace(/\D/g, '');
                     setOtp(value);
                   }}
-                  className="form-input text-center text-lg tracking-widest"
+                  className="form-input w-full text-center text-lg tracking-widest"
                   placeholder="000000"
                   maxLength="6"
                   required
@@ -142,7 +142,7 @@ const Signup = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full btn-primary py-3 disabled:opacity-50"
+                className="w-full btn-primary flex items-center justify-center disabled:opacity-50"
               >
                 {loading ? 'Verifying...' : 'Verify & Sign Up'}
               </button>
@@ -192,7 +192,7 @@ const Signup = () => {
             </div>
           )}
 
-          <form onSubmit={handleSendOTP} className="space-y-4">
+          <form onSubmit={handleSendOTP} className="w-full space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label htmlFor="firstName" className="sr-only">First Name</label>
@@ -202,7 +202,7 @@ const Signup = () => {
                   name="firstName"
                   value={formData.firstName}
                   onChange={handleChange}
-                  className="form-input"
+                  className="form-input w-full"
                   placeholder="First Name"
                   autoComplete="given-name"
                   required
@@ -216,7 +216,7 @@ const Signup = () => {
                   name="lastName"
                   value={formData.lastName}
                   onChange={handleChange}
-                  className="form-input"
+                  className="form-input w-full"
                   placeholder="Last Name"
                   autoComplete="family-name"
                   required
@@ -232,7 +232,7 @@ const Signup = () => {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="form-input"
+                className="form-input w-full"
                 placeholder="Email Address"
                 autoComplete="email"
                 required
@@ -247,7 +247,7 @@ const Signup = () => {
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                className="form-input"
+                className="form-input w-full"
                 placeholder="Password"
                 autoComplete="new-password"
                 required
@@ -262,7 +262,7 @@ const Signup = () => {
                 name="confirmPassword"
                 value={formData.confirmPassword}
                 onChange={handleChange}
-                className="form-input"
+                className="form-input w-full"
                 placeholder="Confirm Password"
                 autoComplete="new-password"
                 required
@@ -272,7 +272,7 @@ const Signup = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full btn-primary py-3 disabled:opacity-50"
+              className="w-full btn-primary flex items-center justify-center disabled:opacity-50"
             >
               {loading ? 'Sending OTP...' : 'Sign Up with OTP'}
             </button>

@@ -131,6 +131,102 @@ const Home = () => {
       { id: 2, title: 'Highlights', content: 'Key updates and announcements', background: '#ffffff', textColor: '#000000', layout: 'title-content', elements: [] },
       { id: 3, title: 'Upcoming Events', content: 'Calendar of important dates', background: '#ffffff', textColor: '#000000', layout: 'title-content', elements: [] },
       { id: 4, title: 'Community Spotlight', content: 'Member stories and features', background: '#ffffff', textColor: '#000000', layout: 'title-content', elements: [] }
+    ]},
+    21: { id: 21, name: 'Centered Title', category: 'Basic', description: 'Slide with perfectly centered title', slides: [
+      { id: 1, title: 'Welcome to EtherX PPT Demo', content: '', background: '#ffffff', textColor: '#000000', layout: 'title-only', elements: [] },
+      { id: 2, title: 'Another Centered Slide', content: '', background: '#ffffff', textColor: '#000000', layout: 'title-only', elements: [] }
+    ]},
+    // Professional Design Variants
+    22: { id: 22, name: 'Modern Dark Gold', category: 'Design', description: 'Sleek dark theme with gold accents', slides: [
+      { id: 1, title: 'Welcome', content: 'Modern Presentation Design', background: '#1B1A17', textColor: '#F0A500', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Our Vision', content: 'Creating impactful presentations', background: '#1B1A17', textColor: '#F0A500', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Key Points', content: 'Professional design made simple', background: '#1B1A17', textColor: '#F0A500', layout: 'title-content', elements: [] }
+    ]},
+    23: { id: 23, name: 'Corporate Blue', category: 'Design', description: 'Professional blue corporate theme', slides: [
+      { id: 1, title: 'Corporate Overview', content: 'Business Presentation Template', background: '#1E3A5F', textColor: '#FFFFFF', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Strategic Goals', content: 'Our mission and objectives', background: '#1E3A5F', textColor: '#FFFFFF', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Growth Strategy', content: 'Key initiatives and milestones', background: '#1E3A5F', textColor: '#FFFFFF', layout: 'title-content', elements: [] }
+    ]},
+    24: { id: 24, name: 'Minimal Light', category: 'Design', description: 'Clean minimal white design', slides: [
+      { id: 1, title: 'Minimal Design', content: 'Less is More', background: '#FAFAFA', textColor: '#333333', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Clean Layout', content: 'Focus on your content', background: '#FAFAFA', textColor: '#333333', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Simple Elegance', content: 'Modern and uncluttered', background: '#FAFAFA', textColor: '#333333', layout: 'title-content', elements: [] }
+    ]},
+    25: { id: 25, name: 'Sunset Gradient', category: 'Design', description: 'Warm gradient sunset theme', slides: [
+      { id: 1, title: 'Welcome', content: 'Creative Presentation', background: 'linear-gradient(135deg, #FF6B35, #F7931E)', textColor: '#FFFFFF', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Our Story', content: 'Passion and creativity', background: 'linear-gradient(135deg, #FF6B35, #F7931E)', textColor: '#FFFFFF', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Creative Vision', content: 'Thinking outside the box', background: 'linear-gradient(135deg, #FF6B35, #F7931E)', textColor: '#FFFFFF', layout: 'title-content', elements: [] }
+    ]},
+    26: { id: 26, name: 'Ocean Teal', category: 'Design', description: 'Fresh ocean teal theme', slides: [
+      { id: 1, title: 'Ocean Blue', content: 'Fresh & Modern Design', background: '#0D9488', textColor: '#FFFFFF', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Marine Theme', content: 'Calm and professional', background: '#0D9488', textColor: '#FFFFFF', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Deep Dive', content: 'Explore the possibilities', background: '#0D9488', textColor: '#FFFFFF', layout: 'title-content', elements: [] }
+    ]},
+    27: { id: 27, name: 'Royal Purple', category: 'Design', description: 'Elegant royal purple theme', slides: [
+      { id: 1, title: 'Royal Presentation', content: 'Sophisticated Design', background: '#5B21B6', textColor: '#FFFFFF', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Premium Quality', content: 'Elegant and refined', background: '#5B21B6', textColor: '#FFFFFF', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Excellence', content: 'Setting new standards', background: '#5B21B6', textColor: '#FFFFFF', layout: 'title-content', elements: [] }
+    ]},
+    // Pattern Variants
+    28: { id: 28, name: 'Geometric Grid', category: 'Design', description: 'Subtle grid pattern for professional look', slides: [
+      { id: 1, title: 'Grid Pattern', content: 'Modern Geometric Design', background: '#FAFAFA', textColor: '#1B1A17', patternClass: 'pattern-grid', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Structured Layout', content: 'Clean and organized presentation', background: '#FAFAFA', textColor: '#1B1A17', patternClass: 'pattern-grid', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Data Driven', content: 'Insights and analytics', background: '#FAFAFA', textColor: '#1B1A17', patternClass: 'pattern-grid', layout: 'title-content', elements: [] }
+    ]},
+    29: { id: 29, name: 'Polka Dots', category: 'Design', description: 'Playful dotted pattern design', slides: [
+      { id: 1, title: 'Polka Dots', content: 'Fun and Modern Presentation', background: '#FEF3C7', textColor: '#92400E', patternClass: 'pattern-dots', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Creative Touch', content: 'Adding visual interest', background: '#FEF3C7', textColor: '#92400E', patternClass: 'pattern-dots', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Unique Style', content: 'Stand out from the crowd', background: '#FEF3C7', textColor: '#92400E', patternClass: 'pattern-dots', layout: 'title-content', elements: [] }
+    ]},
+    30: { id: 30, name: 'Diamond Pattern', category: 'Design', description: 'Elegant diamond grid pattern', slides: [
+      { id: 1, title: 'Diamond Design', content: 'Sophisticated Pattern Layout', background: '#F3F4F6', textColor: '#374151', patternClass: 'pattern-diamond', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Modern Texture', content: 'Subtle visual depth', background: '#F3F4F6', textColor: '#374151', patternClass: 'pattern-diamond', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Professional Edge', content: 'Clean and refined', background: '#F3F4F6', textColor: '#374151', patternClass: 'pattern-diamond', layout: 'title-content', elements: [] }
+    ]},
+    31: { id: 31, name: 'Diagonal Lines', category: 'Design', description: 'Dynamic diagonal line pattern', slides: [
+      { id: 1, title: 'Diagonal Motion', content: 'Dynamic Presentation Design', background: '#DBEAFE', textColor: '#1E40AF', patternClass: 'pattern-diagonal', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Forward Motion', content: 'Moving towards goals', background: '#DBEAFE', textColor: '#1E40AF', patternClass: 'pattern-diagonal', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Progress', content: 'Continuous improvement', background: '#DBEAFE', textColor: '#1E40AF', patternClass: 'pattern-diagonal', layout: 'title-content', elements: [] }
+    ]},
+    32: { id: 32, name: 'Soft Gradient', category: 'Design', description: 'Smooth gradient blend background', slides: [
+      { id: 1, title: 'Soft Gradients', content: 'Elegant Color Transitions', background: 'linear-gradient(135deg, #E0E7FF, #FAE8FF)', textColor: '#3730A3', patternClass: 'pattern-gradient-soft', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Smooth Blend', content: 'Harmonious color schemes', background: 'linear-gradient(135deg, #E0E7FF, #FAE8FF)', textColor: '#3730A3', patternClass: 'pattern-gradient-soft', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Modern Feel', content: 'Contemporary and fresh', background: 'linear-gradient(135deg, #E0E7FF, #FAE8FF)', textColor: '#3730A3', patternClass: 'pattern-gradient-soft', layout: 'title-content', elements: [] }
+    ]},
+    33: { id: 33, name: 'Split Layout', category: 'Design', description: 'Two-tone split background layout', slides: [
+      { id: 1, title: 'Split Design', content: 'Bold Two-Tone Layout', background: 'linear-gradient(90deg, #1E3A5F 50%, #ffffff 50%)', textColor: '#FFFFFF', patternClass: 'pattern-split-left', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Dual Sections', content: 'Contrast and balance', background: 'linear-gradient(90deg, #1E3A5F 50%, #ffffff 50%)', textColor: '#FFFFFF', patternClass: 'pattern-split-left', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Modern Split', content: 'Eye-catching design', background: 'linear-gradient(90deg, #1E3A5F 50%, #ffffff 50%)', textColor: '#FFFFFF', patternClass: 'pattern-split-left', layout: 'title-content', elements: [] }
+    ]},
+    34: { id: 34, name: 'Gold Dots', category: 'Design', description: 'Elegant gold dotted accent pattern', slides: [
+      { id: 1, title: 'Gold Accents', content: 'Premium Presentation Design', background: '#1B1A17', textColor: '#F0A500', patternClass: 'pattern-dots-gold', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Subtle Luxury', content: 'Understated elegance', background: '#1B1A17', textColor: '#F0A500', patternClass: 'pattern-dots-gold', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Golden Touch', content: 'Adding warmth and class', background: '#1B1A17', textColor: '#F0A500', patternClass: 'pattern-dots-gold', layout: 'title-content', elements: [] }
+    ]},
+    35: { id: 35, name: 'Gold Grid', category: 'Design', description: 'Professional grid with gold accent', slides: [
+      { id: 1, title: 'Gold Grid', content: 'Sophisticated Pattern Design', background: '#1B1A17', textColor: '#F0A500', patternClass: 'pattern-grid-gold', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Structured Gold', content: 'Organized and refined', background: '#1B1A17', textColor: '#F0A500', patternClass: 'pattern-grid-gold', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Executive Look', content: 'Professional presentation', background: '#1B1A17', textColor: '#F0A500', patternClass: 'pattern-grid-gold', layout: 'title-content', elements: [] }
+    ]},
+    36: { id: 36, name: 'Warm Gradient', category: 'Design', description: 'Cozy warm gradient background', slides: [
+      { id: 1, title: 'Warm Tones', content: 'Cozy and Inviting Design', background: 'linear-gradient(135deg, #FFFBEB, #FEF3C7)', textColor: '#92400E', patternClass: 'pattern-gradient-warm', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Comfortable Feel', content: 'Welcoming atmosphere', background: 'linear-gradient(135deg, #FFFBEB, #FEF3C7)', textColor: '#92400E', patternClass: 'pattern-gradient-warm', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Friendly Touch', content: 'Approachable design', background: 'linear-gradient(135deg, #FFFBEB, #FEF3C7)', textColor: '#92400E', patternClass: 'pattern-gradient-warm', layout: 'title-content', elements: [] }
+    ]},
+    37: { id: 37, name: 'Circles Pattern', category: 'Design', description: 'Subtle circular pattern overlay', slides: [
+      { id: 1, title: 'Circular Motion', content: 'Flowing Design Pattern', background: '#ECFDF5', textColor: '#065F46', patternClass: 'pattern-circles', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Organic Shapes', content: 'Natural and smooth', background: '#ECFDF5', textColor: '#065F46', patternClass: 'pattern-circles', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Fluid Design', content: 'Dynamic and engaging', background: '#ECFDF5', textColor: '#065F46', patternClass: 'pattern-circles', layout: 'title-content', elements: [] }
+    ]},
+    38: { id: 38, name: 'Zigzag Pattern', category: 'Design', description: 'Contemporary zigzag geometric pattern', slides: [
+      { id: 1, title: 'Zigzag Design', content: 'Contemporary Pattern Layout', background: '#F5F3FF', textColor: '#5B21B6', patternClass: 'pattern-zigzag', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Modern Geometry', content: 'Sharp and clean lines', background: '#F5F3FF', textColor: '#5B21B6', patternClass: 'pattern-zigzag', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Dynamic Feel', content: 'Energy and movement', background: '#F5F3FF', textColor: '#5B21B6', patternClass: 'pattern-zigzag', layout: 'title-content', elements: [] }
+    ]},
+    39: { id: 39, name: 'Hexagon Pattern', category: 'Design', description: 'Modern hexagon honeycomb pattern', slides: [
+      { id: 1, title: 'Hexagon Design', content: 'Modern Honeycomb Pattern', background: '#F0F9FF', textColor: '#0369A1', patternClass: 'pattern-hexagon', layout: 'title-content', elements: [] },
+      { id: 2, title: 'Connected Cells', content: 'Interconnected design', background: '#F0F9FF', textColor: '#0369A1', patternClass: 'pattern-hexagon', layout: 'title-content', elements: [] },
+      { id: 3, title: 'Technical Feel', content: 'Modern and precise', background: '#F0F9FF', textColor: '#0369A1', patternClass: 'pattern-hexagon', layout: 'title-content', elements: [] }
     ]}
   };
   

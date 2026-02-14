@@ -362,7 +362,7 @@ const SlideEditor = ({ onTableSelect, onTableCellSelect, showGridlines = true, s
 
   return (
     <div
-      className="editor-wrapper h-[calc(100vh-80px)] overflow-y-scroll overflow-x-hidden bg-white dark:bg-black"
+      className="editor-wrapper h-[calc(100vh-80px)] overflow-hidden bg-white dark:bg-black"
     >
       {/* Text Formatting Ribbon */}
       <TextFormattingRibbon 
@@ -375,7 +375,7 @@ const SlideEditor = ({ onTableSelect, onTableCellSelect, showGridlines = true, s
       <div className="flex justify-center p-6">
         <div className="relative" style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: 'top center' }}>
           <div
-            className="slide-canvas relative overflow-hidden"
+            className={`slide-canvas relative overflow-hidden ${slide.patternClass || ''}`}
             style={{
               width: '960px',
               height: '540px',
@@ -440,8 +440,8 @@ const SlideEditor = ({ onTableSelect, onTableCellSelect, showGridlines = true, s
                 ref={titleRef}
                 contentEditable
                 suppressContentEditableWarning={true}
-                className="absolute inset-4 text-5xl font-bold text-center outline-none cursor-text border-2 border-dashed border-gray-300"
-                style={{ color: slide.textColor || '#1f2937' }}
+                className="absolute inset-0 flex items-center justify-center text-5xl font-bold text-center outline-none cursor-text border-2 border-dashed border-gray-300"
+                style={{ color: slide.textColor || '#1f2937', padding: '60px' }}
                 onBlur={(e) => updateSlide(currentSlide, { title: e.target.innerHTML })}
                 onFocus={(e) => {
                   if (e.target.textContent === 'Click to add title') {

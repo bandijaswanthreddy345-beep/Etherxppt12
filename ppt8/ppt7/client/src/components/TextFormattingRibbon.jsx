@@ -14,6 +14,63 @@ const TextFormattingRibbon = ({ selectedElement, onFormatChange, applyFormatToSe
   const [alignment, setAlignment] = useState('left');
   const [showTextColorPicker, setShowTextColorPicker] = useState(false);
   const [showHighlightColorPicker, setShowHighlightColorPicker] = useState(false);
+  const [hasTextSelection, setHasTextSelection] = useState(false);
+  const [savedSelection, setSavedSelection] = useState(null);
+
+  // Track text selection changes within contentEditable areas
+  useEffect(() => {
+    const handleSelectionChange = () => {
+      const selection = window.getSelection();
+      if (!selection || selection.rangeCount === 0) {
+        setHasTextSelection(false);
+        return;
+      }
+      
+      const selectedText = selection.toString();
+      if (selectedText.length === 0) {
+        setHasTextSelection(false);
+        return;
+      }
+      
+      // Save the selection range when there's a valid selection
+      if (selection.rangeCount > 0) {
+        setSavedSelection(selection.getRangeAt(0));
+      }
+      
+      // Check if selection is within a contentEditable element
+      let node = selection.anchorNode;
+      while (node && node.nodeType !== Node.DOCUMENT_NODE) {
+        if (node.contentEditable === 'true' || node.isContentEditable) {
+          setHasTextSelection(true);
+          return;
+        }
+        node = node.parentElement || node.parentNode;
+      }
+      
+      // Also check if selection is within the slide editor area
+      const editorArea = document.querySelector('.editor-wrapper, .slide-canvas, [contenteditable]');
+      if (editorArea && editorArea.contains(selection.anchorNode)) {
+        setHasTextSelection(true);
+        return;
+      }
+      
+      setHasTextSelection(false);
+    };
+
+    document.addEventListener('selectionchange', handleSelectionChange);
+    return () => document.removeEventListener('selectionchange', handleSelectionChange);
+  }, []);
+
+  // Restore selection when needed
+  const restoreSelection = () => {
+    if (savedSelection) {
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(savedSelection);
+      return true;
+    }
+    return false;
+  };
 
   // Microsoft PowerPoint style color palettes
   const themeTextColors = [
@@ -157,15 +214,30 @@ const TextFormattingRibbon = ({ selectedElement, onFormatChange, applyFormatToSe
     setSelectedList(listType);
     setShowListDropdown(false);
     
+    // Restore selection before applying formatting
+    if (!restoreSelection()) {
+      const selection = window.getSelection();
+      if (!selection || !selection.rangeCount) return;
+    }
+    
     const selection = window.getSelection();
-    if (!selection.rangeCount) return;
+    if (!selection || !selection.rangeCount) return;
     
     // Find contentEditable element
     let editableElement = selection.focusNode;
-    while (editableElement && editableElement.contentEditable !== 'true') {
-      editableElement = editableElement.parentElement;
+    while (editableElement && editableElement.nodeType !== Node.ELEMENT_NODE) {
+      editableElement = editableElement.parentElement || editableElement.parentNode;
     }
-    if (!editableElement) return;
+    
+    // Check for contentEditable using both methods
+    while (editableElement && editableElement !== document.body) {
+      if (editableElement.contentEditable === 'true' || editableElement.isContentEditable) {
+        break;
+      }
+      editableElement = editableElement.parentElement || editableElement.parentNode;
+    }
+    
+    if (!editableElement || editableElement === document.body) return;
 
     // Use execCommand for better compatibility
     if (listType === 'bullet') {
@@ -188,25 +260,36 @@ const TextFormattingRibbon = ({ selectedElement, onFormatChange, applyFormatToSe
   };
 
   const handleAlignmentChange = (align) => {
+    // Restore selection before applying formatting
+    if (!restoreSelection()) {
+      const selection = window.getSelection();
+      if (!selection || !selection.rangeCount) return;
+    }
+    
     const selection = window.getSelection();
-    if (!selection.rangeCount) return;
+    if (!selection || !selection.rangeCount) return;
 
     // Find contentEditable or apply to focused element
     let element = selection.focusNode;
-    while (element && element.contentEditable !== 'true' && element.parentElement) {
-      element = element.parentElement;
+    while (element && element.nodeType !== Node.ELEMENT_NODE) {
+      element = element.parentElement || element.parentNode;
+    }
+    
+    // Check for contentEditable using both methods
+    while (element && element !== document.body) {
+      if (element.contentEditable === 'true' || element.isContentEditable) {
+        // Apply alignment using style for better control
+        element.style.textAlign = align;
+        setAlignment(align);
+        return;
+      }
+      element = element.parentElement || element.parentNode;
     }
 
-    if (element && element.contentEditable === 'true') {
-      // Apply alignment using style for better control
-      element.style.textAlign = align;
-      setAlignment(align);
-    } else {
-      // Fallback to execCommand
-      const cmd = align === 'left' ? 'justifyLeft' : align === 'center' ? 'justifyCenter' : align === 'right' ? 'justifyRight' : 'justifyFull';
-      document.execCommand(cmd, false, null);
-      setAlignment(align);
-    }
+    // Fallback to execCommand
+    const cmd = align === 'left' ? 'justifyLeft' : align === 'center' ? 'justifyCenter' : align === 'right' ? 'justifyRight' : 'justifyFull';
+    document.execCommand(cmd, false, null);
+    setAlignment(align);
   };
 
   const handleTextColor = (color) => {
@@ -479,17 +562,18 @@ const TextFormattingRibbon = ({ selectedElement, onFormatChange, applyFormatToSe
             </button>
 
             {/* Text Color Picker - PowerPoint Style */}
-            <div className="relative">
+            <div className="relative flex flex-col items-center">
               <button
                 onClick={() => {
                   setShowTextColorPicker(!showTextColorPicker);
                   setShowHighlightColorPicker(false);
                 }}
-                className="w-8 h-8 border border-gray-300 dark:border-gray-600 rounded-sm bg-transparent hover:bg-gray-200 dark:hover:bg-gray-600 cursor-pointer flex items-center justify-center"
+                className="w-10 h-10 border border-gray-300 dark:border-gray-600 rounded-sm bg-transparent hover:bg-gray-200 dark:hover:bg-gray-600 cursor-pointer flex items-center justify-center"
                 title="Text Color"
               >
-                <span className="w-6 h-6 rounded-sm" style={{ background: 'linear-gradient(135deg, #000000 50%, #FFFFFF 50%)' }}></span>
+                <span className="w-7 h-7 rounded-sm" style={{ background: 'linear-gradient(135deg, #000000 50%, #FFFFFF 50%)' }}></span>
               </button>
+              <span className="text-[10px] text-gray-600 dark:text-gray-400 mt-1">Theme Colors</span>
               {showTextColorPicker && (
                 <div className="absolute top-full left-0 mt-1 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg z-50 p-3">
                   {/* Theme Colors */}
@@ -544,17 +628,18 @@ const TextFormattingRibbon = ({ selectedElement, onFormatChange, applyFormatToSe
             </div>
 
             {/* Highlight Color Picker - PowerPoint Style */}
-            <div className="relative">
+            <div className="relative flex flex-col items-center">
               <button
                 onClick={() => {
                   setShowHighlightColorPicker(!showHighlightColorPicker);
                   setShowTextColorPicker(false);
                 }}
-                className="w-8 h-8 border border-gray-300 dark:border-gray-600 rounded-sm bg-transparent hover:bg-gray-200 dark:hover:bg-gray-600 cursor-pointer flex items-center justify-center"
+                className="w-10 h-10 border border-gray-300 dark:border-gray-600 rounded-sm bg-transparent hover:bg-gray-200 dark:hover:bg-gray-600 cursor-pointer flex items-center justify-center"
                 title="Highlight Color"
               >
-                <span className="w-6 h-6 rounded-sm bg-yellow-300"></span>
+                <span className="w-7 h-7 rounded-sm bg-yellow-300"></span>
               </button>
+              <span className="text-[10px] text-gray-600 dark:text-gray-400 mt-1">Highlight Colors</span>
               {showHighlightColorPicker && (
                 <div className="absolute top-full left-0 mt-1 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg z-50 p-3">
                   {/* No Highlight Option */}
@@ -628,9 +713,21 @@ const TextFormattingRibbon = ({ selectedElement, onFormatChange, applyFormatToSe
           {/* Lists Dropdown */}
           <div className="relative">
             <button
-              onClick={() => setShowListDropdown(!showListDropdown)}
-              className="w-20 px-2 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-400 hover:border-blue-300 flex items-center justify-between"
-              title="List Style"
+              onClick={() => {
+                // Save selection before opening dropdown
+                const selection = window.getSelection();
+                if (selection && selection.rangeCount > 0 && selection.toString().length > 0) {
+                  setSavedSelection(selection.getRangeAt(0));
+                }
+                setShowListDropdown(!showListDropdown);
+              }}
+              disabled={!hasTextSelection}
+              className={`w-20 px-2 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-sm focus:outline-none focus:ring-1 focus:ring-blue-300 flex items-center justify-between ${
+                !hasTextSelection 
+                  ? 'opacity-50 cursor-not-allowed bg-gray-100 dark:bg-gray-600' 
+                  : 'bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 hover:border-blue-300'
+              }`}
+              title={hasTextSelection ? "List Style" : "Select text to apply list formatting"}
             >
               <span>{listTypes.find(t => t.value === selectedList)?.icon}</span>
               <span className="text-xs">▼</span>
@@ -656,14 +753,22 @@ const TextFormattingRibbon = ({ selectedElement, onFormatChange, applyFormatToSe
             <button
               onClick={(e) => {
                 e.preventDefault();
+                // Save selection before applying formatting
+                const selection = window.getSelection();
+                if (selection && selection.rangeCount > 0 && selection.toString().length > 0) {
+                  setSavedSelection(selection.getRangeAt(0));
+                }
                 handleAlignmentChange('left');
               }}
+              disabled={!hasTextSelection}
               className={`w-7 h-7 flex items-center justify-center text-sm border border-gray-300 dark:border-gray-600 rounded-sm transition-colors ${
-                alignment === 'left'
-                  ? 'bg-blue-200 dark:bg-blue-600 text-blue-800 dark:text-white border-blue-400'
-                  : 'bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300'
+                !hasTextSelection
+                  ? 'opacity-40 cursor-not-allowed'
+                  : alignment === 'left'
+                    ? 'bg-blue-200 dark:bg-blue-600 text-blue-800 dark:text-white border-blue-400'
+                    : 'bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300'
               }`}
-              title="Align Left (Ctrl+L)"
+              title={hasTextSelection ? "Align Left (Ctrl+L)" : "Select text to apply alignment"}
             >
               <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
                 <path d="M2 3h12v1H2V3zm0 3h8v1H2V6zm0 3h12v1H2V9zm0 3h8v1H2v-1z"/>
@@ -673,14 +778,22 @@ const TextFormattingRibbon = ({ selectedElement, onFormatChange, applyFormatToSe
             <button
               onClick={(e) => {
                 e.preventDefault();
+                // Save selection before applying formatting
+                const selection = window.getSelection();
+                if (selection && selection.rangeCount > 0 && selection.toString().length > 0) {
+                  setSavedSelection(selection.getRangeAt(0));
+                }
                 handleAlignmentChange('center');
               }}
+              disabled={!hasTextSelection}
               className={`w-7 h-7 flex items-center justify-center text-sm border border-gray-300 dark:border-gray-600 rounded-sm transition-colors ${
-                alignment === 'center'
-                  ? 'bg-blue-200 dark:bg-blue-600 text-blue-800 dark:text-white border-blue-400'
-                  : 'bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300'
+                !hasTextSelection
+                  ? 'opacity-40 cursor-not-allowed'
+                  : alignment === 'center'
+                    ? 'bg-blue-200 dark:bg-blue-600 text-blue-800 dark:text-white border-blue-400'
+                    : 'bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300'
               }`}
-              title="Align Center (Ctrl+E)"
+              title={hasTextSelection ? "Align Center (Ctrl+E)" : "Select text to apply alignment"}
             >
               <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
                 <path d="M2 3h12v1H2V3zm2 3h8v1H4V6zm-2 3h12v1H2V9zm2 3h8v1H4v-1z"/>
@@ -690,14 +803,22 @@ const TextFormattingRibbon = ({ selectedElement, onFormatChange, applyFormatToSe
             <button
               onClick={(e) => {
                 e.preventDefault();
+                // Save selection before applying formatting
+                const selection = window.getSelection();
+                if (selection && selection.rangeCount > 0 && selection.toString().length > 0) {
+                  setSavedSelection(selection.getRangeAt(0));
+                }
                 handleAlignmentChange('right');
               }}
+              disabled={!hasTextSelection}
               className={`w-7 h-7 flex items-center justify-center text-sm border border-gray-300 dark:border-gray-600 rounded-sm transition-colors ${
-                alignment === 'right'
-                  ? 'bg-blue-200 dark:bg-blue-600 text-blue-800 dark:text-white border-blue-400'
-                  : 'bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300'
+                !hasTextSelection
+                  ? 'opacity-40 cursor-not-allowed'
+                  : alignment === 'right'
+                    ? 'bg-blue-200 dark:bg-blue-600 text-blue-800 dark:text-white border-blue-400'
+                    : 'bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300'
               }`}
-              title="Align Right (Ctrl+R)"
+              title={hasTextSelection ? "Align Right (Ctrl+R)" : "Select text to apply alignment"}
             >
               <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
                 <path d="M2 3h12v1H2V3zm4 3h8v1H6V6zm-4 3h12v1H2V9zm4 3h8v1H6v-1z"/>
@@ -707,14 +828,22 @@ const TextFormattingRibbon = ({ selectedElement, onFormatChange, applyFormatToSe
             <button
               onClick={(e) => {
                 e.preventDefault();
+                // Save selection before applying formatting
+                const selection = window.getSelection();
+                if (selection && selection.rangeCount > 0 && selection.toString().length > 0) {
+                  setSavedSelection(selection.getRangeAt(0));
+                }
                 handleAlignmentChange('justify');
               }}
+              disabled={!hasTextSelection}
               className={`w-7 h-7 flex items-center justify-center text-sm border border-gray-300 dark:border-gray-600 rounded-sm transition-colors ${
-                alignment === 'justify'
-                  ? 'bg-blue-200 dark:bg-blue-600 text-blue-800 dark:text-white border-blue-400'
-                  : 'bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300'
+                !hasTextSelection
+                  ? 'opacity-40 cursor-not-allowed'
+                  : alignment === 'justify'
+                    ? 'bg-blue-200 dark:bg-blue-600 text-blue-800 dark:text-white border-blue-400'
+                    : 'bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300'
               }`}
-              title="Justify (Ctrl+J)"
+              title={hasTextSelection ? "Justify (Ctrl+J)" : "Select text to apply alignment"}
             >
               <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
                 <path d="M2 3h12v1H2V3zm0 3h12v1H2V6zm0 3h12v1H2V9zm0 3h12v1H2v-1z"/>
